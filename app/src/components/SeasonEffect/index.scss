@@ -1,0 +1,83 @@
+/* 只叠加轻量天气氛围，不遮挡内容与点击；弹层保持在天气上方。 */
+.fx-layer {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+}
+.weather-fx { animation: weather-reveal 550ms ease-out both; }
+.fx-rain {
+  position: absolute;
+  top: -40px;
+  width: 1px;
+  border-radius: 2px;
+  background: linear-gradient(transparent, rgba(var(--primary-rgb), .75));
+  animation: weather-rain 1.8s linear infinite;
+}
+.fx-snow-track {
+  position: absolute;
+  top: -30px;
+  animation: weather-snow-fall 10s linear infinite;
+}
+.fx-snow {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 1px 1px rgba(72, 109, 151, .6));
+  animation: weather-snow-sway 4s ease-in-out infinite alternate;
+}
+.fx-sun-halo {
+  position: absolute;
+  top: -90px;
+  right: -100px;
+  width: 350px;
+  height: 360px;
+  background: radial-gradient(ellipse at 65% 15%, rgba(255, 226, 148, .35), rgba(255, 234, 180, .14) 38%, transparent 70%);
+  animation: weather-sun-glow 9s ease-in-out infinite alternate;
+}
+.fx-sun-ray {
+  position: absolute;
+  top: -130px;
+  right: -30px;
+  height: 115vh;
+  transform-origin: 50% 0;
+  transform: rotate(32deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 236, 178, .19) 40%, rgba(255, 249, 222, .26) 52%, transparent);
+  animation: weather-sun-ray 12s ease-in-out infinite alternate;
+}
+.fx-sun-ray--wide { width: 170px; }
+.fx-sun-ray--thin { width: 56px; right: 10px; animation-delay: -6s; }
+.fx-cloud-veil {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 55%;
+  background: linear-gradient(rgba(69, 81, 100, .18), rgba(96, 109, 125, .05) 60%, transparent);
+}
+.fx-cloud {
+  position: absolute;
+  left: -30%;
+  top: -100px;
+  width: 150%;
+  height: 420px;
+  background: radial-gradient(ellipse at 25% 15%, rgba(62, 77, 96, .23), transparent 48%), radial-gradient(ellipse at 75% 25%, rgba(90, 105, 123, .2), transparent 52%);
+  animation: weather-cloud-drift 24s ease-in-out infinite alternate;
+}
+.fx-cloud--far { top: -15px; opacity: .6; animation-duration: 32s; animation-delay: -12s; }
+.dark .fx-cloud-veil { opacity: .7; }
+.dark .fx-cloud { background: radial-gradient(ellipse at 25% 15%, rgba(156, 172, 192, .2), transparent 48%), radial-gradient(ellipse at 75% 25%, rgba(117, 135, 156, .19), transparent 52%); }
+.dark .fx-sun-ray, .dark .fx-sun-halo { opacity: .75; }
+
+@keyframes weather-reveal { from { opacity: 0; } to { opacity: 1; } }
+@keyframes weather-rain { to { transform: translate3d(-12vw, 110vh, 0); } }
+@keyframes weather-snow-fall { to { transform: translate3d(0, 110vh, 0); } }
+@keyframes weather-snow-sway { from { transform: translateX(-8px) rotate(-12deg); } to { transform: translateX(12px) rotate(15deg); } }
+@keyframes weather-sun-glow { from { transform: scale(.96); } to { transform: scale(1.08); } }
+@keyframes weather-sun-ray { from { transform: rotate(29deg); } to { transform: rotate(35deg); } }
+@keyframes weather-cloud-drift { from { transform: translate3d(-3%, 0, 0); } to { transform: translate3d(13%, 12px, 0); } }
+@media (prefers-reduced-motion: reduce) { .weather-fx { display: none; } }

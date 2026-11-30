@@ -1,0 +1,50 @@
+/* 这个容器只承载短 motion 变量，本身没有 transform，fixed 弹层仍参照视口。 */
+.tab-motion-scope {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+/* WeatherCard 的 Sheet 是卡片的兄弟节点；不变换 sched-scroll / sched-inner。
+   固定弹层不在这些安全内容节点内，闲时 transform 为 none。 */
+@mixin motion-surfaces {
+  > .view-head,
+  > .tb-topbar,
+  > .date-row,
+  > .grid-scroll,
+  .sched-inner > .card,
+  .stat-scroll .card,
+  .mine-scroll .card { @content; }
+}
+.tab-page > .tab-motion-scope {
+  @include motion-surfaces {
+    transform: var(--tab-drag-transform, none);
+    transition: var(--tab-drag-transition, none);
+    // 旧 glass-enter 的 forwards 会持续占用 transform；切页后也不重新播放卡片入场。
+    animation: none;
+  }
+}
+.tab-page.tab-arrive-right > .tab-motion-scope {
+  @include motion-surfaces { animation: tab-arrive-from-left 140ms cubic-bezier(.2,.8,.2,1) both; }
+}
+.tab-page.tab-arrive-left > .tab-motion-scope {
+  @include motion-surfaces { animation: tab-arrive-from-right 140ms cubic-bezier(.2,.8,.2,1) both; }
+}
+@keyframes tab-arrive-from-left {
+  from { transform: translate3d(-12px,0,0); }
+  to { transform: translate3d(0,0,0); }
+}
+@keyframes tab-arrive-from-right {
+  from { transform: translate3d(12px,0,0); }
+  to { transform: translate3d(0,0,0); }
+}
+.tab-page > .tab-motion-scope.motion-disabled {
+  @include motion-surfaces { transform: none !important; transition: none !important; animation: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tab-page > .tab-motion-scope {
+    @include motion-surfaces { transform: none !important; transition: none !important; animation: none !important; }
+  }
+}

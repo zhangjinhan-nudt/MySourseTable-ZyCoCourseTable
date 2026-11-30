@@ -1,0 +1,6 @@
+.course-edit-note { display: block; font-size: 10.5px; color: var(--text-sub); line-height: 1.7; margin: 7px 0; }
+.course-edit-schedule { padding: 12px; border: 1px solid var(--glass-edge); border-radius: 13px; background: var(--glass-fill); }
+.course-edit-schedule-title { display: block; font-size: 12px; font-weight: 600; color: var(--primary); line-height: 1.6; }
+.course-edit-slot { display: flex; flex-direction: column; gap: 4px; padding: 11px 0; border-bottom: 1px solid var(--divider); color: var(--text-sub); font-size: 10.5px; line-height: 1.6; overflow-wrap: anywhere; }
+.course-edit-slot-time { color: var(--text-main); font-size: 11px; }
+.course-edit-replace-schedule, .course-edit-keep-schedule { color: var(--primary); font-size: 11px; padding: 10px 0 3px; line-height: 1.6; }

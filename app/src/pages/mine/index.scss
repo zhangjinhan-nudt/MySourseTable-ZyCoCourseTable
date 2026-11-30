@@ -1,0 +1,134 @@
+/* 我的页 */
+.mine-scroll {
+  flex: 1;
+  min-height: 0;
+  padding: 0 14px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.me-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px 16px;
+}
+
+.avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 4px 10px rgba(var(--primary-rgb), 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+.avatar-txt {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.me-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.me-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.me-switch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.me-switch-label {
+  font-size: 9.5px;
+  color: var(--text-sub);
+}
+
+.me-sub {
+  font-size: 11px;
+  color: var(--text-sub);
+  margin-top: 4px;
+}
+
+.menu-card {
+  padding: 5px 16px;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--divider);
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-item:active {
+  opacity: 0.6;
+}
+
+.mi-ico {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: rgba(var(--primary-rgb), 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55), 0 2px 4px rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dark .mi-ico {
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+
+.mi-label {
+  flex: 1;
+  font-size: 13px;
+  color: var(--text-main);
+}
+
+.chev {
+  opacity: 0.55;
+}
+
+.mine-page {
+  .mine-scroll { box-sizing: border-box; padding-bottom: 28px; }
+  .mine-scroll .card { margin-bottom: 14px; }
+  .avatar { overflow: hidden; border-radius: 18px; }
+  .mine-avatar-image { width: 100%; height: 100%; }
+  .me-name { line-height: 1.5; overflow-wrap: anywhere; }
+  .me-sub { line-height: 1.6; overflow-wrap: anywhere; }
+  .mine-edit-profile { display: block; font-size: 10px; color: var(--primary); margin-top: 6px; }
+  .account-card { padding: 16px; }
+  .account-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .account-title { color: var(--text-main); font-size: 14px; font-weight: 700; }
+  .account-status { color: var(--text-sub); font-size: 10px; padding: 5px 9px; border-radius: 999px; background: var(--glass-fill); border: 1px solid var(--glass-edge); }
+  .account-status.connected { color: var(--primary); background: rgba(var(--primary-rgb), .10); }
+  .account-copy { display: block; color: var(--text-main); font-size: 12px; line-height: 1.8; margin-top: 12px; }
+  .account-platform-note, .account-error { display: block; color: var(--text-sub); font-size: 10.5px; line-height: 1.8; margin-top: 9px; }
+  .account-action { text-align: center; padding: 11px 14px; margin-top: 14px; border-radius: 12px; font-size: 12px; font-weight: 600; background: rgba(var(--primary-rgb), .10); color: var(--primary); border: 1px solid rgba(var(--primary-rgb), .18); transition: transform .18s ease, opacity .18s ease; }
+  .account-action:active { transform: scale(.98); }
+  .account-action.busy { opacity: .55; }
+}
+@media (prefers-reduced-motion: reduce) { .mine-page .account-action { transition: none; } }

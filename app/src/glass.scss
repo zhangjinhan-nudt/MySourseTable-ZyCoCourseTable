@@ -1,0 +1,153 @@
+/* 共享材质：透光底色、连续边缘高光与轻量景深。 */
+.page-root {
+  --glass-fill: rgba(255, 255, 255, 0.64);
+  --glass-edge: rgba(255, 255, 255, 0.72);
+  --glass-shine: rgba(255, 255, 255, 0.55);
+  --glass-shadow: rgba(43, 65, 92, 0.08);
+  --glass-filter: blur(18px) saturate(135%);
+  background-image: radial-gradient(ellipse at 0 0, rgba(var(--primary-rgb), 0.13), transparent 65%);
+}
+.page-root.dark {
+  --glass-fill: rgba(44, 48, 58, 0.76);
+  --glass-edge: rgba(255, 255, 255, 0.16);
+  --glass-shine: rgba(255, 255, 255, 0.08);
+  --glass-shadow: rgba(0, 0, 0, 0.2);
+}
+.page-root .card,
+.page-root .tl-card,
+.page-root .wx-chip,
+.page-root .sheet {
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-edge);
+  box-shadow: inset 0 1px 0 var(--glass-shine), 0 6px 22px var(--glass-shadow);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+}
+.page-root.has-wallpaper .card,
+.page-root.has-wallpaper .tl-card,
+.page-root.has-wallpaper .selected-day-card,
+.page-root.has-wallpaper .day-course-card,
+.page-root.has-wallpaper .wx-chip {
+  background: var(--glass-fill);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+  text-shadow: var(--glass-text-shadow);
+}
+.page-root.has-wallpaper .sheet {
+  background: var(--surface);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+  text-shadow: var(--glass-text-shadow);
+}
+.page-root.has-wallpaper .tb-topbar,
+.page-root.has-wallpaper .date-row,
+.page-root.has-wallpaper .view-head,
+.page-root.has-wallpaper .sched-top,
+.page-root.has-wallpaper .st-header,
+.page-root.has-wallpaper .cs-header { text-shadow: 0 1px 8px var(--surface); }
+.page-root.has-wallpaper .cell-empty { background: var(--glass-fill); opacity: .35; }
+.page-root .course-card {
+  border: 1px solid var(--glass-edge);
+  box-shadow: inset 0 1px 0 var(--glass-shine), 0 3px 9px var(--glass-shadow);
+  backdrop-filter: blur(10px) saturate(125%);
+  -webkit-backdrop-filter: blur(10px) saturate(125%);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+.page-root.has-wallpaper .course-card {
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+  text-shadow: var(--glass-text-shadow);
+}
+.page-root .chip,
+.page-root .tl-tag,
+.page-root .field-seg,
+.page-root .cc-plus,
+.page-root .txt-btn,
+.page-root .theme-card,
+.page-root .week-switch .arrow,
+.page-root .btn.ghost {
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-edge);
+  box-shadow: inset 0 1px 0 var(--glass-shine), 0 2px 6px var(--glass-shadow);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.page-root .chip.on,
+.page-root .tl-tag.now,
+.page-root .field-seg.on {
+  background: rgba(var(--primary-rgb), 0.18);
+  color: var(--text-main);
+  border-color: rgba(var(--primary-rgb), 0.3);
+}
+/* 当前主题必须高于上面的通用玻璃规则，避免边框和底色被覆盖。 */
+.page-root .theme-card.on {
+  border: 1.5px solid var(--primary);
+  background: rgba(var(--primary-rgb), 0.13);
+  box-shadow: inset 0 0 0 1px rgba(var(--primary-rgb), 0.18), 0 3px 10px var(--glass-shadow);
+}
+.theme-choice-top, .theme-choice-label { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.theme-check { width: 18px; height: 18px; flex-shrink: 0; border-radius: 50%; border: 1px solid var(--divider); color: transparent; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; line-height: 1; }
+.theme-check.selected { color: #fff; }
+.theme-current { min-width: 22px; font-size: 10px; color: var(--primary); font-weight: 600; }
+.page-root .btn,
+.page-root .chip,
+.page-root .field-seg,
+.page-root .menu-item,
+.page-root .paper-item,
+.page-root .tl-card,
+.page-root .theme-card {
+  transition: transform 180ms ease, background-color 220ms ease, box-shadow 220ms ease;
+}
+.page-root .selected-day-card,
+.page-root .day-course-card,
+.page-root .week-option,
+.page-root .week-label,
+.page-root .week-switch .arrow,
+.page-root .tb-actions .icon-btn,
+.page-root .tb-actions .txt-btn,
+.page-root .tb-actions .btn-add {
+  transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+.page-root .selected-day-card:active,
+.page-root .day-course-card:active,
+.page-root .week-option:active,
+.page-root .week-label:active,
+.page-root .week-switch .arrow:active,
+.page-root .tb-actions .icon-btn:active,
+.page-root .tb-actions .txt-btn:active,
+.page-root .tb-actions .btn-add:active { transform: scale(0.97); }
+.page-root .week-switch .arrow.disabled:active { transform: none; }
+.page-root .date-cell:active .dn { transform: scale(0.9); }
+.page-root .course-card:active,
+.page-root .tl-card:active,
+.page-root .paper-item:active,
+.page-root .chip:active,
+.page-root .field-seg:active,
+.page-root .menu-item:active { transform: scale(0.975); }
+.page-root .paper-item:active { opacity: 0.88; }
+.sched-inner > .card { animation: glass-enter 420ms ease both; }
+.sched-inner > .card:nth-child(2) { animation-delay: 50ms; }
+.sched-inner > .card:nth-child(3) { animation-delay: 100ms; }
+.sched-inner > .card:nth-child(4) { animation-delay: 150ms; }
+@keyframes glass-enter {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-root .card, .page-root .fx-dot, .page-root .grid-area { animation: none; }
+  .page-root .fx-layer { display: none; }
+  .page-root .course-card, .page-root .sheet, .page-root .btn,
+  .page-root .selected-day-card, .page-root .day-course-card,
+  .page-root .week-option, .page-root .week-label, .page-root .week-switch .arrow,
+  .page-root .tb-actions .icon-btn, .page-root .tb-actions .txt-btn,
+  .page-root .tb-actions .btn-add, .page-root .date-cell .dn,
+  .page-root .chip, .page-root .field-seg, .page-root .menu-item,
+  .page-root .paper-item, .page-root .tl-card, .page-root .theme-card { transition: none; }
+  .page-root .course-card:active, .page-root .tl-card:active,
+  .page-root .paper-item:active, .page-root .chip:active, .page-root .field-seg:active,
+  .page-root .menu-item:active, .page-root .selected-day-card:active,
+  .page-root .day-course-card:active, .page-root .week-option:active,
+  .page-root .week-label:active, .page-root .week-switch .arrow:active,
+  .page-root .tb-actions .icon-btn:active, .page-root .tb-actions .txt-btn:active,
+  .page-root .tb-actions .btn-add:active, .page-root .date-cell:active .dn { transform: none; }
+}

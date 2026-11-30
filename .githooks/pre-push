@@ -1,0 +1,11 @@
+#!/bin/sh
+# Check every commit reachable from each branch/tag being pushed, including forced additions.
+set -eu
+root=$(git rev-parse --show-toplevel)
+while read -r local_ref local_sha remote_ref remote_sha
+do
+  case "$local_sha" in
+    0000000000000000000000000000000000000000) continue ;;
+  esac
+  node "$root/scripts/check-public.mjs" --history "$local_sha" || exit 1
+done

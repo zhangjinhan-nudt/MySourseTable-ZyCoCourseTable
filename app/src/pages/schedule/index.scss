@@ -1,0 +1,455 @@
+/* 日程页（新首页） */
+.view-head {
+  position: relative;
+  z-index: 1;
+}
+
+/* 头部：第一行与胶囊同带（只放日期，右侧避让胶囊），第二行信息+天气 */
+.sched-row1 {
+  display: flex;
+  align-items: center;
+}
+
+.sched-row2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* 天气胶囊：果冻材质 */
+.wx-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.7), 0 3px 8px rgba(0, 0, 0, 0.06);
+  flex-shrink: 0;
+}
+
+.dark .wx-chip {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: none;
+}
+
+.wx-temp {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1;
+}
+
+.wx-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wx-desc {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.wx-city {
+  font-size: 9px;
+  color: var(--text-sub);
+}
+
+.sched-date {
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.sched-sub {
+  display: block;
+  font-size: 11.5px;
+  color: var(--text-sub);
+  margin-top: 4px;
+}
+
+.sched-scroll {
+  flex: 1;
+  min-height: 0;
+  padding: 0 14px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.sched-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* 今日课程时间轴 */
+.tl-item {
+  display: flex;
+  gap: 10px;
+}
+
+.tl-item + .tl-item {
+  margin-top: 10px;
+}
+
+.tl-time {
+  width: 34px;
+  flex-shrink: 0;
+  font-size: 10px;
+  color: var(--text-sub);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 8px;
+}
+
+.tl-line {
+  width: 14px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tl-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-top: 10px;
+}
+
+.tl-bar {
+  width: 2px;
+  flex: 1;
+  background: var(--divider);
+  margin-top: 4px;
+}
+
+.tl-item:last-child .tl-bar {
+  opacity: 0;
+}
+
+.tl-card {
+  flex: 1;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.5), inset 0 -2px 4px rgba(0, 0, 0, 0.04), 0 3px 8px rgba(0, 0, 0, 0.06);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.dark .tl-card {
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+}
+
+.tl-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tl-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.tl-tag {
+  flex-shrink: 0;
+  font-size: 10px;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.tl-tag.now {
+  background: var(--primary);
+  color: #fff;
+}
+
+.tl-tag.todo {
+  background: rgba(var(--primary-rgb), 0.12);
+  color: var(--primary);
+}
+
+.tl-tag.done {
+  background: var(--surface-2);
+  color: var(--text-sub);
+}
+
+.tl-info {
+  font-size: 11px;
+  color: var(--text-sub);
+}
+
+.tl-empty {
+  padding: 18px 0 4px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-sub);
+}
+
+/* 今日强度分析 */
+.score-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.score-ball {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(var(--primary-rgb), 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+.score-num {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1.1;
+}
+
+.score-sub {
+  font-size: 9px;
+  color: var(--text-sub);
+}
+
+.ana-text {
+  flex: 1;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--text-main);
+}
+
+/* 科研建议 */
+.sug-item {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--text-main);
+  margin-top: 8px;
+}
+
+.sug-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+
+/* 论文领域分段选择器 */
+.field-bar {
+  display: flex;
+  background: var(--surface-2);
+  border-radius: 10px;
+  padding: 3px;
+  margin-bottom: 6px;
+}
+
+.field-seg {
+  flex: 1;
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-sub);
+  padding: 6px 0;
+  border-radius: 8px;
+  transition: all 0.18s;
+}
+
+.field-seg.on {
+  background: var(--surface);
+  color: var(--primary);
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.dark .field-seg.on {
+  background: rgba(var(--primary-rgb), 0.16);
+}
+
+/* 论文推荐 */
+.paper-item {
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--divider);
+  transition: opacity 0.15s;
+}
+
+.paper-item:active {
+  opacity: 0.55;
+}
+
+.paper-item:last-of-type {
+  border-bottom: none;
+}
+
+.paper-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.paper-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.paper-date {
+  font-size: 10px;
+  color: var(--text-sub);
+  flex-shrink: 0;
+}
+
+.paper-meta {
+  font-size: 10.5px;
+  color: var(--text-sub);
+  margin-top: 4px;
+}
+
+.paper-note {
+  font-size: 10px;
+  color: var(--text-sub);
+  opacity: 0.7;
+  margin-top: 10px;
+}
+
+.paper-more {
+  margin-top: 4px;
+  padding: 10px 0 2px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.paper-more:active {
+  opacity: 0.55;
+}
+
+.service-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.service-action { font-size: 11px; color: var(--primary); padding: 8px 0 8px 12px; }
+.service-error { display: block; font-size: 11px; line-height: 1.6; color: var(--text-sub); margin-top: 8px; }
+.paper-note { display: block; line-height: 1.6; }
+.tl-info { display: block; line-height: 1.6; }
+
+/* 研究日程：信息始终完整，交互层级以轻玻璃与留白区分。 */
+.schedule-page {
+  .sched-scroll { box-sizing: border-box; }
+  .sched-inner { padding-bottom: 22px; }
+  .sched-row1 { padding-right: 96px; box-sizing: border-box; }
+  .sched-date { white-space: nowrap; font-size: 20px; }
+  .tl-card, .tl-name, .ana-text { min-width: 0; }
+  .tl-name { overflow-wrap: anywhere; }
+  .service-heading { align-items: center; margin-bottom: 10px; }
+  .service-heading .card-title { margin-bottom: 0; }
+  .service-action { flex-shrink: 0; padding: 9px 10px; border-radius: 10px; font-weight: 600; }
+  .service-action:active { background: rgba(var(--primary-rgb), 0.10); }
+  .disabled { opacity: 0.5; }
+  .section-caption { font-size: 10px; color: var(--text-sub); line-height: 1.5; text-align: right; }
+  .today-courses-card { padding: 17px 16px; }
+  .today-courses-card .card-title { font-size: 17px; font-weight: 700; }
+  .course-count { color: var(--primary); font-size: 11px; font-weight: 600; }
+  .course-focus { margin: 2px 0 17px; padding: 13px 14px; border: 1px solid rgba(var(--primary-rgb), .20); border-radius: 15px; background: rgba(var(--primary-rgb), .09); }
+  .course-focus.is-current { background: rgba(var(--primary-rgb), .13); border-color: rgba(var(--primary-rgb), .34); }
+  .course-focus-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 7px; }
+  .course-focus-label { font-size: 11px; font-weight: 700; color: var(--primary); }
+  .course-focus-countdown { font-size: 10px; color: var(--text-sub); flex-shrink: 0; }
+  .course-focus-name { display: block; font-size: 17px; font-weight: 700; line-height: 1.5; color: var(--text-main); overflow-wrap: anywhere; }
+  .course-focus-meta { display: flex; flex-wrap: wrap; gap: 5px 12px; margin-top: 8px; font-size: 12px; line-height: 1.6; color: var(--text-main); }
+  .course-day-complete { font-size: 11px; color: var(--text-sub); padding: 2px 0 14px; }
+  .tl-card.is-current { border-color: rgba(var(--primary-rgb), .35); }
+  .research-section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 9px 3px 0; color: var(--text-sub); font-size: 10px; }
+  .research-section-heading > text:first-child, .research-section-heading > span:first-child { font-size: 12px; font-weight: 600; }
+  .insight-card, .research-card, .papers-card { padding: 14px; }
+  .insight-card .card-title, .research-card .card-title, .papers-card .card-title { font-size: 13px; font-weight: 600; }
+  .insight-tags, .interest-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+  .insight-tags { margin: 0 0 11px; gap: 5px; }
+  .insight-tag, .interest-tag {
+    display: block; font-size: 10px; line-height: 1.5; color: var(--text-sub);
+    border: 1px solid var(--glass-edge); background: var(--glass-fill);
+    box-shadow: inset 0 1px 0 var(--glass-shine); border-radius: 999px;
+    padding: 5px 9px; overflow-wrap: anywhere; max-width: 100%; box-sizing: border-box;
+  }
+  .custom-interest { color: var(--primary); font-size: 11px; font-weight: 600; background: rgba(var(--primary-rgb), 0.09); }
+  .interest-hint { display: block; font-size: 10.5px; line-height: 1.6; margin: 10px 0 14px; color: var(--text-sub); }
+  .score-ball { width: 44px; height: 44px; position: relative; }
+  .score-num { font-size: 17px; }
+  .ana-text { font-size: 12px; }
+  .generation-status { display: flex; align-items: center; gap: 7px; margin-top: 14px; font-size: 10.5px; line-height: 1.6; color: var(--primary); }
+  .generation-pulse { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; background: var(--primary); }
+  .recommendation-error { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 9px 10px; border-radius: 12px; background: rgba(var(--primary-rgb), .06); font-size: 11px; color: var(--text-sub); line-height: 1.6; }
+  .recommendation-error > text, .recommendation-error > span { flex: 1; }
+  .basis-toggle { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--divider); margin-top: 12px; padding-top: 12px; font-size: 11px; color: var(--primary); }
+  .disclosure-chevron { display: block; font-size: 19px; line-height: 18px; transition: transform .24s ease; }
+  .basis-toggle.expanded .disclosure-chevron { transform: rotate(180deg); }
+  .basis-panel { margin-top: 12px; animation: research-reveal .26s ease both; }
+  .basis-label { display: block; color: var(--text-sub); font-size: 10px; font-weight: 600; margin: 12px 0 8px; }
+  .basis-copy { display: block; font-size: 10.5px; color: var(--text-sub); line-height: 1.7; margin-top: 12px; }
+  .topic-list { display: flex; flex-direction: column; gap: 7px; }
+  .topic-row { display: flex; justify-content: space-between; gap: 12px; font-size: 11px; color: var(--text-main); line-height: 1.5; }
+  .topic-origin { flex-shrink: 0; color: var(--text-sub); font-size: 10px; }
+  .research-advice { display: flex; align-items: flex-start; gap: 8px; padding: 5px 0; }
+  .advice-dot { width: 4px; height: 4px; margin-top: 8px; border-radius: 50%; background: var(--primary); flex-shrink: 0; }
+  .advice-copy { font-size: 12px; line-height: 1.8; color: var(--text-main); }
+  .advice-title { font-weight: 600; }
+  .empty-state { padding: 18px 8px; display: flex; flex-direction: column; gap: 8px; text-align: center; }
+  .empty-title { color: var(--text-main); font-size: 12px; font-weight: 600; line-height: 1.6; }
+  .empty-copy { color: var(--text-sub); font-size: 11px; line-height: 1.7; }
+  .frontier-card { padding: 13px 14px; margin: 4px 0 10px; border-radius: 15px; border: 1px solid rgba(var(--primary-rgb), .10); background: linear-gradient(130deg, rgba(var(--primary-rgb), .09), rgba(var(--primary-rgb), .025)); }
+  .frontier-label { display: block; color: var(--primary); font-size: 10px; font-weight: 600; margin-bottom: 7px; }
+  .frontier-copy { display: block; color: var(--text-main); font-size: 12px; line-height: 1.8; }
+  .paper-interactive { padding: 16px 0; border-bottom: 1px solid var(--divider); }
+  .paper-interactive:active { transform: none; opacity: 1; }
+  .paper-index-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }
+  .paper-index { font-size: 10px; font-weight: 700; color: var(--primary); letter-spacing: 1px; }
+  .paper-title { display: block; font-size: 13px; line-height: 1.65; overflow-wrap: anywhere; }
+  .paper-date { font-size: 10px; white-space: nowrap; }
+  .paper-meta { display: block; line-height: 1.6; }
+  .paper-reason { display: flex; flex-direction: column; gap: 4px; color: var(--text-main); font-size: 11px; line-height: 1.7; padding: 10px 12px; margin: 10px 0 2px; border-radius: 12px; background: rgba(var(--primary-rgb), .045); }
+  .paper-reason-label { color: var(--primary); font-size: 9px; font-weight: 700; }
+  .paper-controls, .paper-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .paper-control { color: var(--text-sub); font-size: 11px; line-height: 1.5; padding: 10px 0 5px; transition: opacity .18s ease; }
+  .paper-control:active { opacity: .55; }
+  .primary-link, .paper-footer .paper-control { color: var(--primary); font-weight: 600; }
+  .paper-footer { margin-top: 7px; }
+  .paper-list-toggle { padding: 13px 0 8px; font-size: 11px; color: var(--primary); text-align: center; }
+  .paper-abstract { margin-top: 10px; padding: 12px; background: rgba(var(--primary-rgb), .035); border-radius: 12px; font-size: 11.5px; line-height: 1.8; color: var(--text-main); overflow-wrap: anywhere; animation: research-reveal .28s ease both; }
+  .paper-authors { display: block; font-size: 10px; color: var(--text-sub); margin-bottom: 9px; }
+  .interest-editor-copy { display: block; font-size: 12px; line-height: 1.8; color: var(--text-sub); margin: 8px 0 16px; }
+  .interest-editor-count { display: block; font-size: 10px; color: var(--text-sub); margin-bottom: 10px; }
+  .interest-input-row { display: flex; align-items: center; gap: 9px; padding: 10px; border-radius: 12px; margin: 8px 0; border: 1px solid var(--glass-edge); background: var(--glass-fill); }
+  .interest-input-index { font-size: 11px; color: var(--text-sub); width: 14px; text-align: center; }
+  .interest-input { flex: 1; min-width: 0; height: 30px; font-size: 13px; color: var(--text-main); }
+  .interest-remove { color: var(--text-sub); padding: 7px 2px 7px 8px; font-size: 11px; flex-shrink: 0; }
+  .add-interest-row { padding: 14px 10px; text-align: center; color: var(--primary); border: 1px dashed rgba(var(--primary-rgb), .3); border-radius: 12px; font-size: 12px; margin: 12px 0; }
+  .reset-interests { padding: 12px 0 4px; font-size: 11px; color: var(--text-sub); text-align: center; }
+  .add-interest-row { transition: transform .18s ease, background-color .2s ease; }
+  .add-interest-row:active { transform: scale(.97); }
+}
+@keyframes research-reveal { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 350px) { .schedule-page .sched-date { font-size: 17px; } .schedule-page .sched-row1 { padding-right: 87px; } .schedule-page .score-row { gap: 11px; } }
+@media (prefers-reduced-motion: reduce) {
+  .schedule-page .basis-panel, .schedule-page .paper-abstract { animation: none; }
+  .schedule-page .disclosure-chevron, .schedule-page .add-interest-row { transition: none; }
+}

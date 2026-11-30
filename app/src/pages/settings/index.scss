@@ -1,0 +1,306 @@
+/* 课表设置页 */
+.st-header {
+  padding: 0 14px;
+  flex-shrink: 0;
+}
+
+.st-nav {
+  display: flex;
+  align-items: center;
+}
+
+.st-back {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.st-back:active {
+  background: rgba(var(--primary-rgb), 0.1);
+}
+
+.st-back.ghost {
+  visibility: hidden;
+}
+
+.st-title {
+  flex: 1;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.st-scroll {
+  flex: 1;
+  min-height: 0;
+  padding: 6px 14px 28px;
+}
+
+.st-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.st-name-input {
+  height: 38px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  padding: 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-main);
+  width: 100%;
+}
+
+.st-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 46px;
+  border-bottom: 1px solid var(--divider);
+}
+
+.st-row.tap:active {
+  opacity: 0.6;
+}
+
+.st-k {
+  font-size: 13px;
+  color: var(--text-main);
+  flex-shrink: 0;
+}
+
+.st-link {
+  font-size: 12.5px;
+  color: var(--primary);
+  font-weight: 600;
+  text-align: right;
+}
+
+.st-note {
+  display: block;
+  font-size: 10.5px;
+  line-height: 1.65;
+  color: var(--text-sub);
+  margin: 8px 0 10px;
+}
+
+/* 分段选择 */
+.st-seg {
+  display: flex;
+  background: var(--surface-2);
+  border-radius: 10px;
+  padding: 3px;
+}
+
+.st-seg-item {
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  color: var(--text-sub);
+  transition: all 0.18s;
+}
+
+.st-seg-item.on {
+  background: var(--surface);
+  color: var(--primary);
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.dark .st-seg-item.on {
+  background: rgba(var(--primary-rgb), 0.18);
+}
+
+/* 步进器 */
+.st-stepper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.st-step-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  color: var(--text-main);
+}
+
+.st-step-btn:active {
+  background: rgba(var(--primary-rgb), 0.14);
+  color: var(--primary);
+}
+
+.st-step-val {
+  min-width: 54px;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+/* 节假日 */
+.st-holidays {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.st-holiday-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(214, 82, 74, 0.1);
+  color: #d6524a;
+  font-size: 11.5px;
+}
+
+.st-holiday-chip .x {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* 通用小按钮 */
+.st-btn {
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  transition: transform 0.15s;
+}
+
+.st-btn:active {
+  transform: scale(0.97);
+}
+
+.st-btn.inline {
+  display: inline-block;
+}
+
+.st-btn-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.st-btn-row .st-btn {
+  flex: 1;
+}
+
+/* 课表列表 */
+.st-sem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--divider);
+  transition: background 0.18s;
+}
+
+.st-sem.on {
+  background: rgba(var(--primary-rgb), 0.07);
+  border-radius: 10px;
+  padding: 11px 10px;
+  border-bottom: none;
+}
+
+.st-sem-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--primary);
+  opacity: 0.75;
+  flex-shrink: 0;
+}
+
+.st-sem-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.st-sem-name {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.st-sem-sub {
+  display: block;
+  font-size: 10.5px;
+  color: var(--text-sub);
+  margin-top: 3px;
+}
+
+.st-sem-tag {
+  flex-shrink: 0;
+  font-size: 10px;
+  color: var(--primary);
+  background: rgba(var(--primary-rgb), 0.12);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+/* 上课时间编辑 */
+.st-time-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--divider);
+}
+
+.st-time-idx {
+  width: 56px;
+  font-size: 12px;
+  color: var(--text-main);
+  flex-shrink: 0;
+}
+
+.st-time-pick {
+  flex: 1;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12.5px;
+  color: var(--text-main);
+}
+
+.st-time-dash {
+  color: var(--text-sub);
+  font-size: 12px;
+}
+
+.st-foot {
+  text-align: center;
+  font-size: 10.5px;
+  color: var(--text-sub);
+  opacity: 0.8;
+  padding: 4px 0 10px;
+}

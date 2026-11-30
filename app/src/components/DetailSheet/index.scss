@@ -1,0 +1,9 @@
+.course-detail .d-row { align-items: flex-start; gap: 14px; line-height: 1.65; }
+.course-detail .d-row .v { white-space: pre-wrap; overflow-wrap: anywhere; }
+.course-detail-schedule { margin-top: 16px; }
+.course-detail-schedule-title { display: block; color: var(--primary); font-size: 12px; font-weight: 600; margin-bottom: 9px; }
+.course-detail-slot { padding: 12px; margin-bottom: 9px; border: 1px solid var(--glass-edge); background: var(--glass-fill); border-radius: 13px; }
+.course-detail-time { display: block; font-size: 12px; line-height: 1.6; font-weight: 600; color: var(--text-main); }
+.course-detail-slot-meta { display: block; color: var(--text-sub); font-size: 11px; line-height: 1.65; margin-top: 3px; overflow-wrap: anywhere; }
+.course-detail-dates-toggle { display: inline-block; color: var(--primary); font-size: 11px; padding: 9px 0 1px; }
+.course-detail-dates { display: block; color: var(--text-main); font-size: 11px; line-height: 1.8; margin-top: 8px; overflow-wrap: anywhere; }
